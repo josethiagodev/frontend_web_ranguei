@@ -1,17 +1,40 @@
 "use server"
 
+import { apiClient } from "@/lib/api";
+import { UserData, accountActionState } from "@/lib/types"
+
 export async function registerAccountAction(
-  prevState: { success: boolean; error: string } | null,
+  prevState: accountActionState | null,
   formData: FormData
 ) {
-  console.log("CLICOU!")
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const password = formData.get("password") as string;
 
-  console.log(name)
-  console.log(email)
-  console.log(password)
+  try {
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
 
-  return { success: true, error: "" }
+    const data = {
+      name: name,
+      email: email,
+      password: password
+    }
+
+    await apiClient<UserData>("/users", {
+      method: "POST",
+      body: JSON.stringify(data)
+    })
+
+    return { 
+      success: true, 
+      error: "", 
+      redirectTo: "/login"
+    }
+
+  } catch(error) {
+    if(error instanceof Error) {
+      return { success: false, error: error.message }
+    }
+    return { success: false, error: "Erro ao criar sua conta!" }
+  }
+
 }
