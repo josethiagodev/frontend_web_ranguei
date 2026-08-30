@@ -1,6 +1,6 @@
 "use server"
 
-export type accountActionState = {
+interface accountActionState {
   success: boolean;
   error: string;
 }
