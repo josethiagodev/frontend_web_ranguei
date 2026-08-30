@@ -18,8 +18,6 @@ export async function apiClient<T>(
     endpoint: string, 
     options: FetchOptions = {}
 ): Promise<T> {
-    'use cache'
-
     const { token, ...fetchOptions } = options;
     const headers: Record<string, string> = {
         ...(fetchOptions.headers as Record<string, string>)
@@ -46,5 +44,4 @@ export async function apiClient<T>(
     }
 
     return response.json()
-
 }

@@ -1,17 +1,25 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import Link from "next/link"
 
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { registerAccountAction } from "@/actions/auth"
 
 export function RegisterForm() {
   const [state, formAction, isPending] = useActionState(registerAccountAction, null)
+  const router = useRouter()
+
+  useEffect(() => {
+    if(state?.success && state?.redirectTo) {
+      router.replace(state.redirectTo)
+    }
+  }, [state, router])
 
   return (
     <div className="flex justify-center items-center w-full max-w-sm mx-auto">
