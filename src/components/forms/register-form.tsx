@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-
 import Link from "next/link"
+
 import { useRouter } from "next/navigation"
-import { registerAccountAction } from "@/actions/auth"
+import { registerAction } from "@/actions/auth"
 
 export function RegisterForm() {
-  const [state, formAction, isPending] = useActionState(registerAccountAction, null)
+  const [state, formAction, isPending] = useActionState(registerAction, null)
   const router = useRouter()
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export function RegisterForm() {
 
         <CardHeader className="w-full flex text-left">
           <h1 className="text-blue-900 text-xl font-bold">
-            Vem rangar com a gente!
+            Vem <b>rangar</b> com a gente!
           </h1>
         </CardHeader>
 
@@ -83,16 +83,6 @@ export function RegisterForm() {
                   required 
                 />
               </div>
-              <div className="grid gap-2">
-                <div className="flex items-center">
-                  <a 
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline text-blue-800 hover:text-blue-900"
-                  >
-                    Esqueceu sua senha?
-                  </a>
-                </div>
-              </div>
 
               <div className="w-full grid gap-2">
                 <Button 
@@ -107,7 +97,7 @@ export function RegisterForm() {
                 <p className="text-sm text-black font-medium">Já tem conta?</p>
                 <Link 
                   href="/login"
-                  className="border rounded-3xl text-xs bg-transparent hover:bg-indigo-100 border-indigo-500 hover:border-indigo-500 text-indigo-500 hover:text-indigo-500 font-semibold px-6 py-2.5"
+                  className="border rounded-3xl text-xs bg-transparent hover:bg-indigo-100 border-indigo-500 hover:border-indigo-500 text-indigo-500 hover:text-indigo-500 font-semibold px-5 py-2"
                 >
                   Fazer login
                 </Link>
