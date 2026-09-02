@@ -1,4 +1,6 @@
-import { requiredAdmin } from "@/lib/auth";
+import { requiredAdmin } from '@/lib/auth';
+
+import { Sidebar } from '@/components/dashboard/sidebar';
 
 export default async function DashboardLayout({ 
     children 
@@ -10,6 +12,12 @@ export default async function DashboardLayout({
     console.log("Usuário Logado", user);
 
     return (
-        <div>{children}</div>
+        <div className="flex h-screen overflow-hidden">
+            {/* Sidebar Desktop */}
+            <Sidebar userName={user.name} />
+
+            {/* Content */}
+            {children}
+        </div>
     )
 }
