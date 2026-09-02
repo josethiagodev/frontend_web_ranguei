@@ -11,7 +11,7 @@ export default async function Login() {
   }
 
   return (
-    <div className="max-w-screen min-h-screen flex items-center justify-center bg-app-background">
+    <div className="max-w-screen min-h-screen flex items-center justify-center">
       <div className="w-full">
         <LoginForm />
       </div>

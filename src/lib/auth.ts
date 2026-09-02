@@ -2,6 +2,7 @@ import { apiClient } from '@/lib/api'
 import { UserData } from '@/lib/types'
 
 import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 
 const COOKIE_NAME = "auth_token_cookie"
 
@@ -43,4 +44,18 @@ export async function getUserLogged(): Promise<UserData | null> {
     } catch (err) {
         return null
     }
+}
+
+export async function requiredAdmin(): Promise<UserData> {
+    const user = await getUserLogged();
+
+    if(!user) {
+        redirect("/login")
+    }
+
+    if(user?.role !== "ADMIN") {
+        redirect("/access_denied")
+    }
+
+    return user
 }

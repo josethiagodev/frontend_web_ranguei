@@ -1,9 +1,7 @@
-
-
-export default async function Dashboard() {
+export default function Dashboard() {
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen py-2">
-            TEXTO
+        <div className="flex flex-col items-center justify-center min-h-screen">
+            DASHBOARD
         </div>
     )
 }
