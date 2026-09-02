@@ -1,3 +1,6 @@
+import { apiClient } from '@/lib/api'
+import { UserData } from '@/lib/types'
+
 import { cookies } from 'next/headers'
 
 const COOKIE_NAME = "auth_token_cookie"
@@ -23,4 +26,21 @@ export async function setToken(token: string) {
 export async function removeToken() {
     const cookieStorage = await cookies()
     cookieStorage.delete(COOKIE_NAME)
+}
+
+// Buscando/verificando usuário logado
+export async function getUserLogged(): Promise<UserData | null> {
+    try {
+        const token = await getToken();
+
+        if (!token) { return null }
+
+        const user = await apiClient<UserData>("/me", {
+            token: token,
+        });
+
+        return user
+    } catch (err) {
+        return null
+    }
 }

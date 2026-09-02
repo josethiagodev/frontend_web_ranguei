@@ -6,6 +6,7 @@ import { apiClient } from "@/lib/api";
 import { dataAccountAction, UserData, AuthResponse } from "@/lib/types"
 import { setToken } from "@/lib/auth"
 
+
 export async function registerAction(
   prevState: dataAccountAction | null,
   formData: FormData
@@ -61,28 +62,12 @@ export async function loginAction(
     return { 
       success: true, error: "", redirectTo: "/dashboard" 
     }
-
-  } 
-  
-  catch(error) {
+  } catch(error) {
     if(error instanceof Error && error.message) {
-      return { success: false, error: "E-mail e/ou senha incorretos." }
+      return { success: false, error: "E-mail e/ou senha incorretos!" }
     }
-    if(error instanceof ApiError && error.message === '400') {
-      return { success: false, error: "Por favor, preencha todos os campos corretamente." }
-    }
-    if(error instanceof ApiError && error.message === '401') {
-      return { success: false, error: "E-mail e/ou senha incorretos." }
-    }
-    if(error instanceof ApiError && error.message === '403') {
-      return { success: false, error: "Sua conta está inativa ou aguarda confirmação de e-mail." }
-    }
-    if(error instanceof ApiError && error.message === '404') {
-      return { success: false, error: "E-mail e/ou senha incorretos." }
-    }
-
     return { 
-      success: false, error: "Erro ao realizar o login!"
+      success: false, error: "Erro ao realizar login!"
     }
   }
 }
