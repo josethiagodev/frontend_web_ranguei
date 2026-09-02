@@ -1,11 +1,10 @@
 "use server"
 
-import { ApiError } from "next/dist/server/api-utils";
-
 import { apiClient } from "@/lib/api";
 import { dataAccountAction, UserData, AuthResponse } from "@/lib/types"
-import { setToken } from "@/lib/auth"
+import { setToken, removeToken } from "@/lib/auth"
 
+import { redirect } from "next/navigation";
 
 export async function registerAction(
   prevState: dataAccountAction | null,
@@ -70,4 +69,9 @@ export async function loginAction(
       success: false, error: "Erro ao realizar login!"
     }
   }
+}
+
+export async function logoutAction() {
+  await removeToken()
+  redirect("/login")
 }
