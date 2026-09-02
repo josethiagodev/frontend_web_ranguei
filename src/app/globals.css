@@ -139,3 +139,5 @@
     @apply font-sans;
   }
 }
+
+button, a { cursor: pointer; text-transform: capitalize; }
