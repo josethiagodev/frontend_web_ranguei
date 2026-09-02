@@ -19,11 +19,11 @@ export default async function DashboardLayout({
             <Sidebar userName={user.name} />
 
             {/* CONTENT */}
-            <div className="flex flex-1 flex-col overflow-hidden">
+            <div className="flex flex-1 flex-col h-full overflow-hidden">
                 {/* SIDEBAR (Mobile) */}
                 <SidebarMobile />
 
-                <main className="flex-1 overflow-y-auto">
+                <main className="flex-1 h-full">
                     <article className="container max-w-full px-5 py-6">
                         {children}
                     </article>
