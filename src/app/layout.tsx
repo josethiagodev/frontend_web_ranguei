@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
     >
-      <body className="min-h-full flex flex-col bg-app-background">
+      <body className="w-full min-h-dvh flex flex-col bg-app-background">
         {children}
       </body>
     </html>

@@ -9,13 +9,13 @@ import { ShoppingCart, Package, Tags, LogOut, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  //SheetClose,
 } from "@/components/ui/sheet"
 
 const menuLinks = [
@@ -34,10 +34,14 @@ export function SidebarMobile() {
                 <div className="flex h-16 items-center justify-between px-6 py-8">
 
                     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-                        <SheetTrigger>
-                            <Button variant="ghost" size={"icon"} className="bg-white/15 hover:bg-white/35 rounded-xl">
+                        <SheetTrigger render={
+                            <Button 
+                                variant="ghost" size={"icon"} 
+                                className="bg-white/15 hover:bg-white/35 rounded-xl"
+                            >
                                 <Menu className="w-20 text-white" />
                             </Button>
+                        }> 
                         </SheetTrigger>
 
                         <SheetContent side="left" className="w-10 h-full p-0 bg-app-sidebar border-app-border rounded-tr-lg rounded-br-lg">

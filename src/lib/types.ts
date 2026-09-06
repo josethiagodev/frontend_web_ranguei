@@ -19,3 +19,9 @@ export interface AuthResponse {
     role: "ADMIN" | "STAFF";
     token: string;
 }
+
+export interface CategoriesData {
+    id: string;
+    name: string;
+    createdAt: string;
+}

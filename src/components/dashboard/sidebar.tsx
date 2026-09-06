@@ -21,7 +21,7 @@ export function Sidebar({ userName }: SidebarProps) {
     const pathname = usePathname()
 
     return (
-        <aside className="hidden lg:flex flex-col h-screen w-64 bg-app-sidebar p-6">
+        <aside className="hidden lg:flex flex-col h-screen w-64 bg-black p-6">
             {/* HEADER */}
             <div className="flex flex-col">
                 <h2 className="text-xl font-bold mb-2.5 text-white">RANGUEI</h2>
