@@ -139,3 +139,6 @@
     @apply font-sans;
   }
 }
+
+button, a { cursor: pointer; text-transform: lowercase !important; }
+label, input, textarea, span { text-transform: lowercase !important; }
