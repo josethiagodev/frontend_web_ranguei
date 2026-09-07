@@ -15,7 +15,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { Plus } from 'lucide-react';
+import { Plus } from 'lucide-react'
 
 import { createCategoryAction } from '@/actions/categories'
 
@@ -57,10 +57,7 @@ export function CategoryForm() {
                     className="w-full flex flex-col gap-4 space-y-4"
                 >
                     <div className="grid grid-col gap-3">
-                        <Label 
-                            className="text-sm text-white capitalize" 
-                            htmlFor="name"
-                        >
+                        <Label htmlFor="name" className="text-sm text-white capitalize">
                             Nome da categoria
                         </Label>
                         <Input 

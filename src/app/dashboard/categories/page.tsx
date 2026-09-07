@@ -13,12 +13,13 @@ import { Tags } from "lucide-react"
 
 export default async function Categories() {
     const token = await getToken()
+    
     const categories = await apiClient<CategoriesData[]>("/categoryall", {
         token: token!
     })
 
     return (
-        <section className="h-auto min-h-0 flex-1 flex-row space-y-8">
+        <section className="h-auto min-h-0 flex flex-1 flex-col gap-8 m-0 px-4 py-4">
             {/* TITLE */}
             <div className="flex sm:flex-row md:flex-row lg:flex-row gap-0 items-center sm:items-center justify-between">
                 <div className="w-full flex flex-col gap-3 text-white">
