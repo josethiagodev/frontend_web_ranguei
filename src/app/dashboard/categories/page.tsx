@@ -19,7 +19,7 @@ export default async function Categories() {
     })
 
     return (
-        <section className="h-auto min-h-0 flex flex-1 flex-col gap-8 m-0 px-4 py-4">
+        <section className="w-full h-screen min-h-0 flex flex-1 flex-col gap-8 m-0 p-0">
             {/* TITLE */}
             <div className="flex sm:flex-row md:flex-row lg:flex-row gap-0 items-center sm:items-center justify-between">
                 <div className="w-full flex flex-col gap-3 text-white">
@@ -35,7 +35,7 @@ export default async function Categories() {
                     {categories.map(category => (
                         <Card 
                             key={category.id}
-                            className="w-full h-min flex-col gap-2 bg-app-card border border-app-border/65 hover:shadow-md transition-shadow px-5 py-4.5 m-0 space-x-0 text-white rounded-xl"
+                            className="w-full h-min flex-col gap-2 bg-app-card border border-app-border hover:shadow-md transition-shadow px-5 py-4.5 m-0 space-x-0 text-white rounded-xl"
                         >
                             <CardHeader className="flex flex-row justify-normal items-center p-0 m-0">
                                 <CardTitle className="flex flex-row gap-2 items-center justify-center text-base md:text-lg">

@@ -4,15 +4,87 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* THEME COLORS (MANDY) */
+/* THEME COLORS */
 @theme {
-  --color-brand-primary: oklch(0.62 0.25 12); /* #FF3F4B - Vermelho da pizzaria */
-  --color-brand-primary-foreground: oklch(1 0 0); /* Branco para texto sobre brand */
-  --color-app-background: oklch(0.1804 0.03 268.34); /* Background principal */
-  --color-app-card: oklch(0.2204 0.0305 269.66); /* Card levemente mais claro */
-  --color-app-border: oklch(0.3491 0.0199 269.56); /* Border levemente mais clara */
-  --color-app-sidebar: oklch(0.16 0.03 270); /* Sidebar mais escura */
+  /* 
+    TOKENS PRIMARY (Global) > Sem contexto de uso, apenas a paleta base.
+    Padrão estrutural: [categoria]-[família]-[escala]
+  */
+  --color-salmao: oklch(67.4% 0.177 26.6);
+  --color-pinkish: oklch(65.5% 0.202 8.7); 
+  --color-crimson-500: oklch(52.3% 0.212 23.3); /* HEX: #DA2C43 - Tom médio, excelente para hover em botões */
+  --color-crimson-600: oklch(51.6% 0.228 24.3); /* HEX: #DC143C - Cor vibrante (Crimson), ideal para a cor base primária */
+  --color-crimson-700: oklch(48.2% 0.201 23.1); /* HEX: #C51E3A - O tom mais escuro e denso da lista */
+
+  --color-dark-gray-100: #e0e0e0;
+  --color-dark-gray-200: #b5b5b5;
+  --color-dark-gray-300: #8a8a8a;
+  --color-dark-gray-400: #5f5f5f;
+  --color-dark-gray-500: #343434; /* Cor principal (Base Gray) */
+  --color-dark-gray-600: #2a2a2a;
+  --color-dark-gray-700: #202020;
+  --color-dark-gray-800: #161616;
+  --color-dark-gray-900: #0a0a0a;
+  --color-black: #000000;
+
+  --color-black-100: #e6e6e6; /* Útil para backgrounds de superfícies claras */
+  --color-black-200: #cccccc; /* Ideal para borders e divisores */
+  --color-black-300: #999999; /* Indicado para ícones inativos ou placeholders */
+  --color-black-400: #666666; /* Excelente para textos de apoio (muted text) */
+  --color-black-500: #343434; /* Cor principal (Base) */
+  --color-black-600: #2b2b2b; /* Útil para estados de :hover ou :active */
+  --color-black-700: #222222; /* Elevações (cards/modais) em Dark Mode */
+  --color-black-800: #171717; /* Background base de aplicações em Dark Mode */
+  --color-black-900: #0d0d0d; /* Contraste máximo, passos antes do preto absoluto */
+
+
+  /*
+    TOKENS SECUNDARY (Semantic) > Significado, intenção e contexto de uso, abstraindo das cores primitivas.
+    Padrão estrutural: --[categoria]-[contexto/papel]-[estado]
+  */ 
+  /* Branding */
+  --color-brand-100: var(--color-salmao);
+  --color-brand-200: var(--color-pinkish);
+  --color-brand-300: var(--color-crimson-500);
+  --color-brand-400: var(--color-crimson-600);
+  --color-brand-500: var(--color-crimson-700);
+  --color-brand-primary: var(--color-brand-100); /* --color-indigo-500 (Prata metálico) */
+  /* Fundos */
+  --color-app-background: oklch(0.173 0 0); /* HEX: #101010 */
+  --color-app-surface: oklch(0.2221 0 0); /* HEX: #101010 */
+  --color-app-sidebar: oklch(14% 0 0); /* HEX: #171717 */
+  --color-app-card: oklch(0.2221 0 0); /* HEX: #1B1B1B */
+  --color-app-border: var(--color-dark-gray-500);
+  --color-app-danger: var(--color-black);
+  /* Tabelas */
+  --color-table-background: var(--color-black);
+  --color-table-surface: var(--color-black);
+  /* Textos */
+  --color-text-primary: var(--color-black); /* texto principal */
+  --color-text-muted: var(--color-black); /* texto secundário */
+  --color-text-danger: var(--color-black); /* texto sobre fundo da marca */
+  --color-text-on-brand: var(--color-black); /* texto sobre fundo da marca */
+  /* Bordas */
+  --color-border-default: var(--color-black);
+  --color-border-focused: var(--color-black);
+  --color-border-disabled: var(--color-black);
+  /* Ações */
+  --color-table-bg: var(--color-black);
+
+  /* 
+    TOKENS TERCIARY (Componente) > Amarra token semântico a uma propriedade de um componente específico.
+    Padrão estrutural: --[componente]-[elemento]-[propriedade]-[estado]
+  */
+  --button-primary-bg-default: var(--color-brand-300);
+  --button-primary-bg-hover: var(--color-brand-400);
+  --button-primary-bg-focus: var(--color-brand-400);
+  --button-primary-bg-active: var(--color-brand-400);
+  --card-header-bg: var(--color-black);
+  --card-header-border-default: var(--color-black);
+  --input-text-default: var(--color-black);
+  --input-text-disabled: var(--color-black);
 }
+
 
 @theme inline {
   --color-background: var(--background);
@@ -140,5 +212,16 @@
   }
 }
 
-button, a { cursor: pointer; text-transform: lowercase !important; }
-label, input, textarea, span { text-transform: lowercase !important; }
+button, a { text-transform: lowercase; }
+button::first-letter, 
+a::first-letter { cursor: pointer; text-transform: uppercase; }
+
+label, 
+input, 
+textarea, 
+span { text-transform: lowercase; }
+label::first-letter, 
+input::first-letter, 
+textarea::first-letter, 
+span::first-letter,
+p::first-letter { text-transform: uppercase; }
