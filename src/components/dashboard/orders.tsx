@@ -3,10 +3,11 @@
 import { useState, useEffect } from "react"
 import { apiClient } from "@/lib/api"
 import { OrderData } from "@/lib/types"
+import { formatPriceTotal } from "@/lib/format"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { RefreshCcw } from "lucide-react"
+import { Eye, RefreshCcw } from "lucide-react"
 
 interface OrdersProps {
     token: string;
@@ -24,7 +25,9 @@ export function Orders({ token }: OrdersProps) {
                 token: token
             })
 
-            setOrders(response)
+            const pendingOrders = response.filter(order => !order.status)
+
+            setOrders(pendingOrders)
             setLoading(false)
         } catch (error) {
             setLoading(false)
@@ -39,6 +42,14 @@ export function Orders({ token }: OrdersProps) {
         loadOrders()
     }, [])
 
+
+    const calculateOrderTotal = (order: OrderData) => {
+        if (!order.items) return 0
+        return order.items.reduce((total, item) => {
+            return total + item.product.price * item.amount
+        }, 0)
+    }
+
     return (
         <section className="w-full h-screen min-h-0 flex flex-1 flex-col gap-8 m-0 p-0">
             {/* TITLE */}
@@ -48,18 +59,57 @@ export function Orders({ token }: OrdersProps) {
                     <p className="flex-auto font-normal text-sm sm:text-base">Adicione e gerencie os pedidos da cozinha.</p>
                 </div>
                 {/* BUTTON NEW ORDER */}
-                <div className="w-full h-auto sm:w-auto md:w-auto lg:w-auto flex justify-end">
+                <div className="w-full h-auto sm:w-auto md:w-auto lg:w-auto flex justify-end gap-4">
                     <Button
-                        className="bg-blue-950 hover:bg-blue-800 text-white flex items-center gap-2 w-full sm:w-auto md:w-auto lg:w-auto">
+                        onClick={async () => await fetchOrders()}
+                        className="bg-blue-950 hover:bg-blue-800 text-white flex items-center gap-2 w-full sm:w-auto md:w-auto lg:w-auto"
+                    >
                         <RefreshCcw className="size-5" />
                     </Button>
                 </div>
             </div>
 
             {/* CONTENT Orders */}
-            <div className="w-full h-screen overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-4 p-0 m-0">
-
+            <div className="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4 w-full h-auto overflow-y-auto p-0 m-0">
+                {loading ? (
+                    <div className="flex justify-center items-center h-full w-full text-white">
+                        Carregando pedidos...
+                    </div>
+                ) : orders.length === 0 ? (
+                    <div className="flex justify-center items-center h-full w-full text-white">
+                        Nenhum pedido encontrado!
+                    </div>
+                ) : (
+                    <div className="w-full h-auto grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-2">
+                        {orders.map(order => (
+                            <div
+                                key={order.id}
+                                className="w-full h-auto grid grid-cols-4 gap-0 items-center text-left rounded-lg border border-white/10 hover:border-white/20 bg-white/10 m-0 px-6 py-4"
+                            >
+                                <div className="col-span-1 text-white text-lg lg:text-xl normal-case font-bold font-sans">
+                                    Mesa {order.table}
+                                </div>
+                                <div className="col-span-1 w-full h-auto">
+                                    <Badge className="w-auto h-auto rounded-sm border border-emerald-400 m-0 px-2 py-1 text-xs font-medium text-emerald-400 opacity-70 tracking-tight normal-case">
+                                        Em produção
+                                    </Badge>
+                                </div>
+                                <span className="col-span-1 w-full h-auto text-base font-bold text-white font-sans">
+                                    {formatPriceTotal(calculateOrderTotal(order))}
+                                </span>
+                                <div className="col-span-1 w-full h-auto">
+                                    <Button
+                                        type="submit" variant="gradient" size="sm"
+                                        className="flex flex-row items-center justify-center h-auto rounded-2xl text-xs font-semibold transition-colors duration-300 ease-linear normal-case cursor-pointer tracking-tight m-0 px-4 py-2 font-sans"
+                                    >
+                                        <Eye className="size-4" /> Ver detalhes
+                                    </Button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
-        </section>
+        </section >
     )
 }

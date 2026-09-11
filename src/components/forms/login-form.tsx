@@ -37,7 +37,7 @@ export function LoginForm() {
           <form action={formAction}>
             <div className="flex flex-col gap-3">
 
-              <div className="grid gap-2">
+              <div className="grid gap-1.5">
                 <Label
                   className="text-sm text-black capitalize"
                   htmlFor="email"
@@ -54,7 +54,7 @@ export function LoginForm() {
                 />
               </div>
 
-              <div className="grid gap-2">
+              <div className="grid gap-1.5">
                 <Label
                   className="text-sm text-black capitalize"
                   htmlFor="password"
@@ -86,10 +86,8 @@ export function LoginForm() {
 
               <div className="w-full grid gap-2">
                 <Button
-                  type="submit"
-                  variant="gradient"
-                  disabled={isPending}
-                  className="w-full h-auto rounded-3xl text-base m-0 py-3"
+                  type="submit" variant="gradient" disabled={isPending}
+                  className="w-full h-auto rounded-3xl text-base m-0 py-3 transition-colors duration-300 ease-linear"
                 >
                   {isPending ? "Entrando na conta..." : "Entrar agora"}
                 </Button>
@@ -105,9 +103,11 @@ export function LoginForm() {
                 <p className="text-sm text-black font-medium">Não possi conta?</p>
                 <Link
                   href="/register"
-                  className="border rounded-3xl text-xs bg-transparent hover:bg-indigo-100 border-indigo-500 hover:border-indigo-500 text-indigo-500 hover:text-indigo-500 font-semibold px-5 py-2"
+                  className="group inline-flex p-[1.5px] rounded-full bg-gradient-to-r from-brand-300 to-brand-200 hover:from-brand-200 hover:to-brand-300 animate-pulse hover:animate-none hover:scale-110 active:scale-100 transition-all duration-300 shadow-sm"
                 >
-                  Criar conta
+                  <span className="w-auto h-auto px-4 py-2 rounded-full bg-white text-xs font-semibold text-gray-800 group-hover:bg-transparent group-hover:text-white transition-all duration-300">
+                    Criar conta
+                  </span>
                 </Link>
               </div>
 

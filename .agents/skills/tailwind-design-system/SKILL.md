@@ -170,8 +170,7 @@ Brand Tokens (abstract)
     └── Semantic Tokens (purpose)
         └── Component Tokens (specific)
 
-Example:
-    oklch(45% 0.2 260) → --color-primary → bg-primary
+Example: oklch(45% 0.2 260) → --color-primary → bg-primary
 ```
 
 ### 2. Component Architecture
