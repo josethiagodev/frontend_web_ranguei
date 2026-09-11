@@ -5,14 +5,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 
-import {
-  Sheet,
-  SheetContent,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
@@ -46,7 +39,7 @@ export function ProductForm({ categories }: ProductFormProps) {
         event.preventDefault()
         setIsLoading(true)
 
-        if(!imageFile) {
+        if (!imageFile) {
             setIsLoading(false)
             return
         }
@@ -62,12 +55,12 @@ export function ProductForm({ categories }: ProductFormProps) {
         formData.append("price", priceInCents.toString())
         formData.append("category_id", selectedCategory)
         formData.append("file", imageFile)
-        
+
         const result = await createProductAction(formData)
 
         setIsLoading(false)
 
-        if(result.success) {
+        if (result.success) {
             setOpen(false)
             setSelectedCategory("")
             router.refresh()
@@ -82,7 +75,7 @@ export function ProductForm({ categories }: ProductFormProps) {
         // Remover tudo que não é número
         const numbers = value.replace(/\D/g, "")
 
-        if(!numbers) return ""
+        if (!numbers) return ""
 
         // Converter para número e dividir por 100 para ter os centavos
         const amount = parseInt(numbers) / 100
@@ -101,8 +94,8 @@ export function ProductForm({ categories }: ProductFormProps) {
     function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
         const fileImg = e.target.files?.[0]
 
-        if(fileImg) {
-            if(fileImg.size > 5 * 1024 * 1024) return
+        if (fileImg) {
+            if (fileImg.size > 5 * 1024 * 1024) return
 
             setImageFile(fileImg)
 
@@ -124,20 +117,20 @@ export function ProductForm({ categories }: ProductFormProps) {
     return (
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className="w-auto h-auto m-0 px-4 py-2.5" render={
-                <Button 
-                    variant="outline" 
+                <Button
+                    variant="outline"
                     className="w-auto h-auto flex flex-row m-0 p-0 text-sm text-white hover:text-white active:text-white focus:text-white tracking-tight font-semibold border-0 rounded-3xl transition duration-300 ease-linear opacity-100 hover:opacity-75 active:opacity-100 focus:opacity-100 bg-linear-to-r from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100"
                 >
                     <Plus className="size-5 stroke-3" /> Novo produto
                 </Button>
             } />
-            
+
             <SheetContent className="w-full h-auto flex flex-col gap-10 m-0 px-8 py-5 bg-app-background border-none focus:ring-0 focus-visible:ring-0">
                 <SheetHeader className="w-full m-0 p-0 border-b border-indigo-100/40">
                     <SheetTitle className="pb-6 text-white">Criar produto</SheetTitle>
                 </SheetHeader>
                 {/* FORM PRODUCT */}
-                <form 
+                <form
                     onSubmit={handleCreateProduct}
                     className="w-full flex flex-col gap-4"
                 >
@@ -145,7 +138,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                         <Label htmlFor="name" className="text-sm text-white capitalize">
                             Nome do produto
                         </Label>
-                        <Input 
+                        <Input
                             id="name"
                             name="name"
                             type="text"
@@ -160,14 +153,14 @@ export function ProductForm({ categories }: ProductFormProps) {
                             <Label htmlFor="price" className="text-sm text-white capitalize">
                                 Preço (R$)
                             </Label>
-                            <Input 
+                            <Input
                                 id="price"
-                                name="price" 
+                                name="price"
                                 placeholder="Digite o preço..."
                                 required
                                 minLength={1}
                                 className="size-12 w-full px-4 border rounded-sm border-white/60 hover:border-indigo-400 active:border-indigo-400 focus:border-indigo-400 hover:border-b focus:border-b active:border-b focus-visible:border-b-indigo-400 bg-app-background text-white placeholder-indigo-600 placeholder-opacity-50 text-lg"
-                                value={priceValue} 
+                                value={priceValue}
                                 onChange={handlePriceChange}
                             />
                         </div>
@@ -176,7 +169,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                         <Label htmlFor="description" className="text-sm text-white capitalize">
                             Descrição do produto
                         </Label>
-                        <Textarea 
+                        <Textarea
                             id="description"
                             name="description"
                             placeholder="Digite a descrição do produto..."
@@ -191,7 +184,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                         </Label>
                         <Select
                             value={selectedCategory}
-                            onValueChange={ (value) => setSelectedCategory(value ?? "") }
+                            onValueChange={(value) => setSelectedCategory(value ?? "")}
                             required
                         >
                             <SelectTrigger className="w-full h-auto border rounded-sm border-white/60 hover:border-indigo-400 active:border-indigo-400 focus:border-indigo-400 hover:border-b focus:border-b active:border-b focus-visible:border-b-indigo-400 bg-app-background text-white placeholder-indigo-600 placeholder-opacity-100 m-0 px-4 py-0 capitalize">
@@ -216,17 +209,17 @@ export function ProductForm({ categories }: ProductFormProps) {
                         </Label>
                         {imagePreview ? (
                             <div className="relative w-full aspect-video overflow-hidden">
-                                <Image 
-                                    src={imagePreview} 
-                                    alt="preview da imagem" 
+                                <Image
+                                    src={imagePreview}
+                                    alt="preview da imagem"
                                     fill
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" // Opcional, mas melhora a performance
-                                    className="object-cover relative z-10" 
+                                    className="object-cover relative z-10"
                                 />
                                 <Button
                                     type="button"
                                     variant="destructive"
-                                    onClick={handleClearImage} 
+                                    onClick={handleClearImage}
                                     className="flex flex-row gap-1.5 absolute z-20 top-3 right-3 text-white font-semibold bg-red-500 hover:bg-red-600 active:bg-red-600 focus:bg-red-600 rounded-md border-0 m-0 px-4 py-1 capitalize transition-all"
                                 >
                                     <Trash className="size-4" /> Excluir

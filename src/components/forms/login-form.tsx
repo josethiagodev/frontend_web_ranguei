@@ -18,7 +18,7 @@ export function LoginForm() {
   const router = useRouter()
 
   useEffect(() => {
-    if(state?.success && state?.redirectTo) {
+    if (state?.success && state?.redirectTo) {
       router.replace(state.redirectTo)
     }
   }, [state, router])
@@ -38,13 +38,13 @@ export function LoginForm() {
             <div className="flex flex-col gap-3">
 
               <div className="grid gap-2">
-                <Label 
-                  className="text-sm text-black capitalize" 
+                <Label
+                  className="text-sm text-black capitalize"
                   htmlFor="email"
                 >
                   Email
                 </Label>
-                <Input 
+                <Input
                   className="size-12 w-full px-4 border-2 rounded-sm border-slate-300 hover:border-indigo-200 active:border-indigo-300 focus:border-indigo-300 hover:border-b-2 focus:border-b-2 active:border-b-2 focus-visible:border-b-indigo-300 text-gray-600 text-lg"
                   id="email"
                   name="email"
@@ -55,19 +55,19 @@ export function LoginForm() {
               </div>
 
               <div className="grid gap-2">
-                <Label 
-                  className="text-sm text-black capitalize" 
+                <Label
+                  className="text-sm text-black capitalize"
                   htmlFor="password"
                 >
                   Senha
                 </Label>
-                <Input 
+                <Input
                   className="size-12 w-full px-4 border-2 rounded-sm border-slate-300 hover:border-indigo-200 active:border-indigo-300 focus:border-indigo-300 hover:border-b-2 focus:border-b-2 active:border-b-2 focus-visible:border-b-indigo-300 text-gray-600 text-lg"
-                  id="password" 
+                  id="password"
                   name="password"
-                  type="password" 
+                  type="password"
                   placeholder="Digite sua senha"
-                  required 
+                  required
                 />
               </div>
 
@@ -85,11 +85,13 @@ export function LoginForm() {
               </div>
 
               <div className="w-full grid gap-2">
-                <Button 
-                  type="submit" 
-                  className="w-full rounded-3xl text-base bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-600 color-white px-4 py-6"
+                <Button
+                  type="submit"
+                  variant="gradient"
+                  disabled={isPending}
+                  className="w-full h-auto rounded-3xl text-base m-0 py-3"
                 >
-                  { isPending ? "Entrando na conta..." : "Entrar agora" }
+                  {isPending ? "Entrando na conta..." : "Entrar agora"}
                 </Button>
               </div>
 
@@ -101,7 +103,7 @@ export function LoginForm() {
 
               <div className="flex gap-4 text-center justify-center items-center mt-4">
                 <p className="text-sm text-black font-medium">Não possi conta?</p>
-                <Link 
+                <Link
                   href="/register"
                   className="border rounded-3xl text-xs bg-transparent hover:bg-indigo-100 border-indigo-500 hover:border-indigo-500 text-indigo-500 hover:text-indigo-500 font-semibold px-5 py-2"
                 >
