@@ -4,8 +4,8 @@ import { OrderData } from "@/lib/types"
 import { formatPriceTotal } from "@/lib/format"
 
 import { Drawer, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
-import { X } from 'lucide-react'
 import { Button } from "@/components/ui/button"
+import { X } from 'lucide-react'
 
 interface OrderDetailsProps {
     orderId: string | null;
@@ -99,7 +99,7 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                             </div>
                             <div className="flex-1/2 flex flex-col gap-1">
                                 <p className="text-sm text-white">Status:</p>
-                                <span className="w-auto m-0 px-3 py-1 bg-green-600/30 text-green-600 rounded-md text-sm font-medium">
+                                <span className="w-auto m-0 px-3 py-1 bg-orange-600/30 text-orange-500 rounded-sm text-sm font-medium text-center">
                                     Em produção
                                 </span>
                             </div>
@@ -113,7 +113,7 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                                     order.items.map((item) => {
                                         const subtotal = item.product.price * item.amount
                                         return (
-                                            <div key={item.id} className="flex flex-row gap-4 rounded-lg m-0 p-0 normal-case text-white">
+                                            <div key={item.id} className="flex flex-row gap-4 rounded-lg m-0 px-0 py-0 normal-case text-white">
                                                 <div className="flex-1 flex flex-row">
                                                     <h4 className="font-semibold text-base mb-1">
                                                         {item.product.name}
@@ -145,9 +145,9 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                         </div>
 
                         {/* TOTAL DO PEDIDO */}
-                        <div className="flex flex-row items-end gap-3 w-full h-auto m-0 p-0">
+                        <div className="flex flex-row justify-between items-end gap-3 w-full h-auto m-0 p-0">
                             <span className="text-xl font-semibold text-white">Total:</span>
-                            <span className="text-2xl font-bold text-brand-primary text-white">
+                            <span className="text-2xl font-bold text-brand-primary text-green-600">
                                 {formatPriceTotal(calculateOrderTotal())}
                             </span>
                         </div>

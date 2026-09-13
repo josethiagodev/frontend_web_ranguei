@@ -94,7 +94,7 @@ export function Orders({ token }: OrdersProps) {
                                 Mesa {order.table}
                             </div>
                             <div className="col-span-1 w-full h-auto">
-                                <Badge className="w-auto h-auto rounded-sm border border-emerald-400 m-0 px-2 py-1 text-xs font-medium text-emerald-400 opacity-70 tracking-tight normal-case">
+                                <Badge className="w-auto h-auto border-none bg-orange-600/30 text-orange-500 rounded-sm text-sm font-medium text-center m-0 px-2.5 py-1 tracking-tight normal-case">
                                     Em produção
                                 </Badge>
                             </div>
