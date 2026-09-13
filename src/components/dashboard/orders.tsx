@@ -8,6 +8,7 @@ import { formatPriceTotal } from "@/lib/format"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Eye, RefreshCcw } from "lucide-react"
+import { OrderDetails } from "@/components/dashboard/orderDetails-Drawer"
 
 interface OrdersProps {
     token: string;
@@ -16,6 +17,7 @@ interface OrdersProps {
 export function Orders({ token }: OrdersProps) {
     const [loading, setLoading] = useState(true)
     const [orders, setOrders] = useState<OrderData[]>([])
+    const [selectOrder, setSelectOrder] = useState<null | string>(null)
 
     const fetchOrders = async () => {
         try {
@@ -25,7 +27,9 @@ export function Orders({ token }: OrdersProps) {
                 token: token
             })
 
-            const pendingOrders = response.filter(order => !order.status)
+            const pendingOrders = response.filter(
+                (order) => !order.status
+            )
 
             setOrders(pendingOrders)
             setLoading(false)
@@ -42,13 +46,14 @@ export function Orders({ token }: OrdersProps) {
         loadOrders()
     }, [])
 
-
+    // Calcula o total do pedido
     const calculateOrderTotal = (order: OrderData) => {
         if (!order.items) return 0
+
         return order.items.reduce((total, item) => {
             return total + item.product.price * item.amount
         }, 0)
-    }
+    };
 
     return (
         <section className="w-full h-screen min-h-0 flex flex-1 flex-col gap-8 m-0 p-0">
@@ -70,46 +75,56 @@ export function Orders({ token }: OrdersProps) {
             </div>
 
             {/* CONTENT Orders */}
-            <div className="grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4 w-full h-auto overflow-y-auto p-0 m-0">
-                {loading ? (
-                    <div className="flex justify-center items-center h-full w-full text-white">
-                        Carregando pedidos...
-                    </div>
-                ) : orders.length === 0 ? (
-                    <div className="flex justify-center items-center h-full w-full text-white">
-                        Nenhum pedido encontrado!
-                    </div>
-                ) : (
-                    <div className="w-full h-auto grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-2">
-                        {orders.map(order => (
-                            <div
-                                key={order.id}
-                                className="w-full h-auto grid grid-cols-4 gap-0 items-center text-left rounded-lg border border-white/10 hover:border-white/20 bg-white/10 m-0 px-6 py-4"
-                            >
-                                <div className="col-span-1 text-white text-lg lg:text-xl normal-case font-bold font-sans">
-                                    Mesa {order.table}
-                                </div>
-                                <div className="col-span-1 w-full h-auto">
-                                    <Badge className="w-auto h-auto rounded-sm border border-emerald-400 m-0 px-2 py-1 text-xs font-medium text-emerald-400 opacity-70 tracking-tight normal-case">
-                                        Em produção
-                                    </Badge>
-                                </div>
-                                <span className="col-span-1 w-full h-auto text-base font-bold text-white font-sans">
-                                    {formatPriceTotal(calculateOrderTotal(order))}
-                                </span>
-                                <div className="col-span-1 w-full h-auto">
-                                    <Button
-                                        type="submit" variant="gradient" size="sm"
-                                        className="flex flex-row items-center justify-center h-auto rounded-2xl text-xs font-semibold transition-colors duration-300 ease-linear normal-case cursor-pointer tracking-tight m-0 px-4 py-2 font-sans"
-                                    >
-                                        <Eye className="size-4" /> Ver detalhes
-                                    </Button>
-                                </div>
+            {loading ? (
+                <div className="flex justify-center items-center h-full w-full text-white">
+                    Carregando os pedidos...
+                </div>
+            ) : orders.length === 0 ? (
+                <div className="flex justify-center items-center h-full w-full text-white">
+                    Nenhum pedido encontrado.
+                </div>
+            ) : (
+                <div className="w-full h-auto grid sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-4">
+                    {orders.map((order) => (
+                        <div
+                            key={order.id}
+                            className="w-full h-auto grid grid-cols-4 gap-0 items-center text-left rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 m-0 px-6 py-4"
+                        >
+                            <div className="col-span-1 text-white text-lg lg:text-xl normal-case font-bold font-sans">
+                                Mesa {order.table}
                             </div>
-                        ))}
-                    </div>
-                )}
-            </div>
-        </section >
+                            <div className="col-span-1 w-full h-auto">
+                                <Badge className="w-auto h-auto rounded-sm border border-emerald-400 m-0 px-2 py-1 text-xs font-medium text-emerald-400 opacity-70 tracking-tight normal-case">
+                                    Em produção
+                                </Badge>
+                            </div>
+                            <span className="col-span-1 w-full h-auto text-base font-bold text-white font-sans">
+                                {formatPriceTotal(calculateOrderTotal(order))}
+                            </span>
+                            <div className="col-span-1 w-full h-auto">
+                                <Button
+                                    type="submit" 
+                                    variant="gradient" 
+                                    size="sm"
+                                    onClick={() => setSelectOrder(order.id)}
+                                    className="flex flex-row items-center justify-center h-auto rounded-2xl text-xs font-semibold transition-colors duration-300 ease-linear normal-case cursor-pointer tracking-tight m-0 px-4 py-2 font-sans"
+                                >
+                                    <Eye className="size-4" /> Ver detalhes
+                                </Button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            <OrderDetails
+                orderId={selectOrder}
+                onClose={async () => {
+                    setSelectOrder(null)
+                    await fetchOrders()
+                }}
+                token={token}
+            />
+        </section>
     )
 }

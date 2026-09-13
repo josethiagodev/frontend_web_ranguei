@@ -119,13 +119,13 @@ export function ProductForm({ categories }: ProductFormProps) {
             <SheetTrigger className="w-auto h-auto m-0 px-4 py-2.5" render={
                 <Button
                     variant="outline"
-                    className="w-auto h-auto flex flex-row m-0 p-0 text-sm text-white hover:text-white active:text-white focus:text-white tracking-tight font-semibold border-0 rounded-3xl transition duration-300 ease-linear opacity-100 hover:opacity-75 active:opacity-100 focus:opacity-100 bg-linear-to-r from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100"
+                    className="w-auto h-auto flex flex-row m-0 p-0 normal-case text-sm text-white tracking-tight font-semibold border-0 rounded-3xl transition duration-300 ease-linear opacity-100 hover:opacity-75 active:opacity-100 focus:opacity-100 bg-linear-to-r from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100"
                 >
                     <Plus className="size-5 stroke-3" /> Novo produto
                 </Button>
             } />
 
-            <SheetContent className="w-full h-auto flex flex-col gap-10 m-0 px-8 py-5 bg-app-background border-none focus:ring-0 focus-visible:ring-0">
+            <SheetContent className="w-full h-auto flex flex-col gap-10 m-0 px-8 py-5 bg-black border-none focus:ring-0 focus-visible:ring-0">
                 <SheetHeader className="w-full m-0 p-0 border-b border-indigo-100/40">
                     <SheetTitle className="pb-6 text-white">Criar produto</SheetTitle>
                 </SheetHeader>
@@ -135,7 +135,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                     className="w-full flex flex-col gap-4"
                 >
                     <div className="grid grid-row gap-2">
-                        <Label htmlFor="name" className="text-sm text-white capitalize">
+                        <Label htmlFor="name" className="text-sm text-white normal-case">
                             Nome do produto
                         </Label>
                         <Input
@@ -150,7 +150,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                     </div>
                     <div className="grid grid-col gap-2">
                         <div className="w-1/2 grid grid-row gap-2">
-                            <Label htmlFor="price" className="text-sm text-white capitalize">
+                            <Label htmlFor="price" className="text-sm text-white normal-case">
                                 Preço (R$)
                             </Label>
                             <Input
@@ -166,7 +166,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                         </div>
                     </div>
                     <div className="grid grid-row gap-2">
-                        <Label htmlFor="description" className="text-sm text-white capitalize">
+                        <Label htmlFor="description" className="text-sm text-white normal-case">
                             Descrição do produto
                         </Label>
                         <Textarea
@@ -179,7 +179,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                         />
                     </div>
                     <div className="grid grid-col gap-2">
-                        <Label htmlFor="category" className="text-sm text-white capitalize">
+                        <Label htmlFor="category" className="text-sm text-white normal-case">
                             Categoria
                         </Label>
                         <Select
@@ -187,7 +187,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                             onValueChange={(value) => setSelectedCategory(value ?? "")}
                             required
                         >
-                            <SelectTrigger className="w-full h-auto border rounded-sm border-white/60 hover:border-indigo-400 active:border-indigo-400 focus:border-indigo-400 hover:border-b focus:border-b active:border-b focus-visible:border-b-indigo-400 bg-app-background text-white placeholder-indigo-600 placeholder-opacity-100 m-0 px-4 py-0 capitalize">
+                            <SelectTrigger className="w-full h-auto border rounded-sm border-white/60 hover:border-indigo-400 active:border-indigo-400 focus:border-indigo-400 hover:border-b focus:border-b active:border-b focus-visible:border-b-indigo-400 bg-app-background text-white placeholder-indigo-600 placeholder-opacity-100 m-0 px-4 py-0 normal-case">
                                 <SelectValue placeholder="Selecionar categoria" className="text-sm text-white" />
                             </SelectTrigger>
                             <SelectContent className="w-full h-12 bg-app-card border border-app-border m-0 p-0">
@@ -204,7 +204,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                         </Select>
                     </div>
                     <div className="grid grid-row gap-2.5">
-                        <Label htmlFor="file" className="w-full text-sm text-white capitalize">
+                        <Label htmlFor="file" className="w-full text-sm text-white normal-case">
                             Imagem do produto
                         </Label>
                         {imagePreview ? (
@@ -220,7 +220,7 @@ export function ProductForm({ categories }: ProductFormProps) {
                                     type="button"
                                     variant="destructive"
                                     onClick={handleClearImage}
-                                    className="flex flex-row gap-1.5 absolute z-20 top-3 right-3 text-white font-semibold bg-red-500 hover:bg-red-600 active:bg-red-600 focus:bg-red-600 rounded-md border-0 m-0 px-4 py-1 capitalize transition-all"
+                                    className="flex flex-row gap-1.5 absolute z-20 top-3 right-3 text-white font-semibold bg-red-500 hover:bg-red-600 active:bg-red-600 focus:bg-red-600 rounded-md border-0 m-0 px-4 py-1 normal-case transition-all"
                                 >
                                     <Trash className="size-4" /> Excluir
                                 </Button>
@@ -246,8 +246,9 @@ export function ProductForm({ categories }: ProductFormProps) {
                     <SheetFooter className="w-full flex flex-col gap-3 p-0 m-0">
                         <Button
                             type="submit"
+                            variant="gradient"
                             disabled={isLoading || !selectedCategory}
-                            className="w-full rounded-3xl text-base bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-600 color-white m-0 px-0 py-5.5 capitalize"
+                            className="w-full h-auto rounded-3xl text-base color-white m-0 px-0 py-2.5 normal-case"
                         >
                             {isLoading ? "Cadastrando..." : "Cadastrar produto"}
                         </Button>

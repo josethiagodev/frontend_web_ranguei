@@ -1,8 +1,8 @@
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
+    Card,
+    CardContent,
+    CardHeader,
+    CardTitle,
 } from "@/components/ui/card"
 import { apiClient } from "@/lib/api"
 import { getToken } from "@/lib/auth"
@@ -13,7 +13,7 @@ import { Tags } from "lucide-react"
 
 export default async function Categories() {
     const token = await getToken()
-    
+
     const categories = await apiClient<CategoriesData[]>("/categoryall", {
         token: token!
     })
@@ -33,13 +33,13 @@ export default async function Categories() {
             {categories.length !== 0 && (
                 <div className="w-full h-screen overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-4 p-0 m-0">
                     {categories.map(category => (
-                        <Card 
+                        <Card
                             key={category.id}
-                            className="w-full h-min flex-col gap-2 bg-app-card border border-app-border hover:shadow-md transition-shadow px-5 py-4.5 m-0 space-x-0 text-white rounded-xl"
+                            className="w-full h-min flex-col gap-2 border border-white/15 hover:border-white/20 bg-white/5 hover:bg-white/10 px-5 py-4.5 m-0 space-x-0 text-white rounded-xl"
                         >
                             <CardHeader className="flex flex-row justify-normal items-center p-0 m-0">
                                 <CardTitle className="flex flex-row gap-2 items-center justify-center text-base md:text-lg">
-                                    <Tags className="size-5.5" /> 
+                                    <Tags className="size-5.5" />
                                     <span className="w-full h-auto text-white/90">{category.name}</span>
                                 </CardTitle>
                             </CardHeader>

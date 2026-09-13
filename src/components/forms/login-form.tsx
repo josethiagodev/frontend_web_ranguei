@@ -86,7 +86,9 @@ export function LoginForm() {
 
               <div className="w-full grid gap-2">
                 <Button
-                  type="submit" variant="gradient" disabled={isPending}
+                  type="submit"
+                  variant="gradient"
+                  disabled={isPending}
                   className="w-full h-auto rounded-3xl text-base m-0 py-3 transition-colors duration-300 ease-linear"
                 >
                   {isPending ? "Entrando na conta..." : "Entrar agora"}
