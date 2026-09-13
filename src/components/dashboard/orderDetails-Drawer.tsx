@@ -2,10 +2,12 @@ import { useState, useEffect } from "react"
 import { apiClient } from "@/lib/api"
 import { OrderData } from "@/lib/types"
 import { formatPriceTotal } from "@/lib/format"
+import { finishOrderAction } from "@/actions/orders"
+import { useRouter } from "next/navigation"
 
 import { Drawer, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
 import { Button } from "@/components/ui/button"
-import { X } from 'lucide-react'
+import { X, HandPlatter } from 'lucide-react'
 
 interface OrderDetailsProps {
     orderId: string | null;
@@ -16,6 +18,7 @@ interface OrderDetailsProps {
 export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
     const [order, setOrder] = useState<OrderData | null>(null)
     const [loading, setLoading] = useState(false)
+    const router = useRouter()
 
     const fetchOrder = async () => {
         if (!orderId) {
@@ -56,13 +59,28 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
         }, 0)
     };
 
+    const handleFinishOrder = async () => {
+        if (!orderId) return
+
+        const result = await finishOrderAction(orderId)
+
+        if(!result.success) {
+            console.log(result)
+        }
+
+        if(result.success) {
+            router.refresh()
+            onClose()
+        }
+    }
+
     return (
         <Drawer
             open={orderId !== null}
             onOpenChange={() => onClose()}
             swipeDirection="right"
         >
-            <DrawerContent className="grid grid-row w-90 h-dvh m-0 p-0 data-[swipe-direction=right]:max-h-[100vh] data-[swipe-direction=right]:max-w-xl bg-black border-0 border-l border-l-white/15 focus:ring-0 focus-visible:ring-0 shadow-2xs shadow-accent-foreground">
+            <DrawerContent className="grid grid-row w-96 h-dvh m-0 p-0 data-[swipe-direction=right]:max-h-screen data-[swipe-direction=right]:max-w-xl bg-black border-0 border-l border-l-white/15 focus:ring-0 focus-visible:ring-0 shadow-2xs shadow-accent-foreground">
                 {/* BUTTON CLOSE > Drawer */}
                 <DrawerTrigger
                     className="absolute top-6 right-6 w-8 h-8 m-0 p-0 border-0 rounded-full transition duration-300 ease-linear bg-white/20 hover:bg-white/30 cursor-pointer"
@@ -74,9 +92,10 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                 />
 
                 {/* TITLE > Drawer */}
-                <DrawerHeader className="w-full h-auto m-0 px-10 py-6">
-                    <DrawerTitle className="flex flex-row gap-2 w-full h-auto m-0 p-0 text-xl font-bold text-white normal-case">
-                        Detalhes da mesa <strong>{order?.table}</strong>
+                <DrawerHeader className="w-full h-auto m-0 px-10 py-6.5">
+                    <DrawerTitle className="flex flex-row gap-3 justify-start items-center w-full h-auto m-0 p-0 text-left text-xl font-bold text-white tracking-normal normal-case font-sans">
+                        <HandPlatter className="stroke-2 text-white m-0 p-0" /> 
+                        Detalhes do pedido
                     </DrawerTitle>
                 </DrawerHeader>
 
@@ -88,18 +107,26 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                         </p>
                     </div>
                 ) : order ? (
-                    <div className="w-full h-auto flex flex-col gap-8 m-0 px-10 py-6">
+                    <div className="w-full h-auto grid gap-6 m-0 px-10 py-6">
                         {/* Informações do pedido */}
-                        <div className="flex flex-row gap-4 h-auto m-0 p-0">
-                            <div className="flex-1/2 flex flex-col gap-1">
-                                <p className="text-sm text-white">Cliente:</p>
-                                <p className="text-lg font-normal text-white">
+                        <div className="flex flex-row gap-2">
+                            <p className="flex flex-row gap-2 text-sm text-gray-400 justify-center items-center">
+                                Número da mesa:
+                            </p>
+                            <p className="text-lg font-bold text-white">
+                                {order.table}
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4 h-auto m-0 p-0">
+                            <div className="flex flex-col gap-2 h-auto">
+                                <p className="text-sm text-gray-400">Cliente:</p>
+                                <p className="text-sm font-normal text-white">
                                     {order.name || "Sem nome"}
                                 </p>
                             </div>
-                            <div className="flex-1/2 flex flex-col gap-1">
-                                <p className="text-sm text-white">Status:</p>
-                                <span className="w-auto m-0 px-3 py-1 bg-orange-600/30 text-orange-500 rounded-sm text-sm font-medium text-center">
+                            <div className="flex flex-col gap-2 h-auto">
+                                <p className="text-sm text-gray-400">Status:</p>
+                                <span className="w-auto m-0 px-4 py-1 bg-orange-600/30 text-orange-500 rounded-sm text-xs font-medium text-center">
                                     Em produção
                                 </span>
                             </div>
@@ -107,11 +134,12 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
 
                         {/* ITENS DO PEDIDO */}
                         <div className="flex flex-col gap-3 w-full h-auto m-0 p-0">
-                            <h3 className="w-full flex-1/2 text-md font-medium m-0 p-0 normal-case text-white">Itens do pedido:</h3>
+                            <h3 className="w-full flex-1/2 text-md font-medium m-0 p-0 normal-case text-gray-400">Itens do pedido:</h3>
                             <div className="w-full bg-white/10 m-0 px-2 py-2 rounded-md">
                                 {order.items && order.items.length > 0 ? (
                                     order.items.map((item) => {
                                         const subtotal = item.product.price * item.amount
+                                        
                                         return (
                                             <div key={item.id} className="flex flex-row gap-4 rounded-lg m-0 px-0 py-0 normal-case text-white">
                                                 <div className="flex-1 flex flex-row">
@@ -138,7 +166,7 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                                     })
                                 ) : (
                                     <p className="flex flex-col w-full h-auto text-gray-400 text-center m-0 px-0 py-4">
-                                        Não existe nenhum item no pedido!
+                                        Não existe nenhum item no pedido.
                                     </p>
                                 )}
                             </div>
@@ -162,6 +190,7 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                         size="sm"
                         disabled={loading}
                         className="cursor-pointer flex w-full h-auto m-0 px-0 py-3 text-md font-semibold text-white normal-case rounded-full tracking-normal hover:opacity-85"
+                        onClick={handleFinishOrder}
                     >
                         Finalizar pedido
                     </Button>

@@ -7,7 +7,7 @@ import { formatPriceTotal } from "@/lib/format"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Eye, RefreshCcw } from "lucide-react"
+import { Eye, RefreshCcw, Plus } from "lucide-react"
 import { OrderDetails } from "@/components/dashboard/orderDetails-Drawer"
 
 interface OrdersProps {
@@ -60,27 +60,33 @@ export function Orders({ token }: OrdersProps) {
             {/* TITLE */}
             <div className="flex sm:flex-row md:flex-row lg:flex-row gap-0 items-center sm:items-center justify-between">
                 <div className="w-full flex flex-col gap-3 text-white">
-                    <h1 className="flex-auto font-bold text-2xl sm:text-3xl">Pedidos</h1>
-                    <p className="flex-auto font-normal text-sm sm:text-base">Adicione e gerencie os pedidos da cozinha.</p>
+                    <h1 className="flex-auto font-bold text-2xl sm:text-3xl normal-case">Pedidos</h1>
+                    <p className="flex-auto font-normal text-sm sm:text-base normal-case">Adicione e gerencie os pedidos da cozinha.</p>
                 </div>
                 {/* BUTTON NEW ORDER */}
-                <div className="w-full h-auto sm:w-auto md:w-auto lg:w-auto flex justify-end gap-4">
+                <div className="w-full h-auto sm:w-auto md:w-auto lg:w-auto flex justify-end items-center gap-4">
                     <Button
                         onClick={async () => await fetchOrders()}
-                        className="bg-blue-950 hover:bg-blue-800 text-white flex items-center gap-2 w-full sm:w-auto md:w-auto lg:w-auto"
+                        className="cursor-pointer bg-white/20 hover:bg-white/30 text-white flex items-center gap-2 w-8 h-10 rounded-md"
                     >
-                        <RefreshCcw className="size-5" />
+                        <RefreshCcw className="size-4.5 stroke-2" />
+                    </Button>
+                    <Button
+                        variant="gradient"
+                        className="cursor-pointer w-auto h-auto flex flex-row m-0 px-4 py-2.5 normal-case text-sm tracking-tight font-semibold border-none rounded-full"
+                    >
+                        <Plus className="size-5 stroke-3" /> Novo pedido
                     </Button>
                 </div>
             </div>
 
             {/* CONTENT Orders */}
             {loading ? (
-                <div className="flex justify-center items-center h-full w-full text-white">
+                <div className="flex justify-center items-center h-full w-full text-gray-400 normal-case">
                     Carregando os pedidos...
                 </div>
             ) : orders.length === 0 ? (
-                <div className="flex justify-center items-center h-full w-full text-white">
+                <div className="flex justify-center items-center h-full w-full text-gray-400 normal-case">
                     Nenhum pedido encontrado.
                 </div>
             ) : (
@@ -94,7 +100,7 @@ export function Orders({ token }: OrdersProps) {
                                 Mesa {order.table}
                             </div>
                             <div className="col-span-1 w-full h-auto">
-                                <Badge className="w-auto h-auto border-none bg-orange-600/30 text-orange-500 rounded-sm text-sm font-medium text-center m-0 px-2.5 py-1 tracking-tight normal-case">
+                                <Badge className="w-auto h-auto border-none bg-orange-600/30 text-orange-500 rounded-sm text-xs font-medium text-center m-0 px-2.5 py-1 tracking-tight normal-case">
                                     Em produção
                                 </Badge>
                             </div>
@@ -103,8 +109,8 @@ export function Orders({ token }: OrdersProps) {
                             </span>
                             <div className="col-span-1 w-full h-auto">
                                 <Button
-                                    type="submit" 
-                                    variant="gradient" 
+                                    type="submit"
+                                    variant="gradient"
                                     size="sm"
                                     onClick={() => setSelectOrder(order.id)}
                                     className="flex flex-row items-center justify-center h-auto rounded-2xl text-xs font-semibold transition-colors duration-300 ease-linear normal-case cursor-pointer tracking-tight m-0 px-4 py-2 font-sans"

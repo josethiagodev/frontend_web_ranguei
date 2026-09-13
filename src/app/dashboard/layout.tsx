@@ -5,9 +5,7 @@ import { SidebarMobile } from '@/components/dashboard/sidebar-mobile';
 
 export default async function DashboardLayout({ 
     children 
-}: { 
-    children: React.ReactNode 
-}) {
+}: { children: React.ReactNode }) {
     const user = await requiredAdmin();
 
     console.log("Usuário Logado", user);

@@ -25,7 +25,9 @@ export async function createOrderAction(formData: FormData) {
 
     revalidatePath("/dashboard/orders")
 
-    return { success: true, error: "" }
+    return { 
+      success: true, error: "" 
+    }
   } catch (error) {
     if (error instanceof Error) {
       return { success: false, error: error.message }
@@ -48,7 +50,9 @@ export async function deleteOrderAction(productId: string) {
 
     revalidatePath("/dashboard/orders")
 
-    return { success: true, error: "" }
+    return { 
+      success: true, error: "" 
+    }
   } catch (error) {
     if (error instanceof Error) {
       return { success: false, error: error.message }
@@ -71,11 +75,41 @@ export async function editOrderAction(productId: string) {
 
     revalidatePath("/dashboard/orders")
 
-    return { success: true, error: "" }
+    return { 
+      success: true, error: "" 
+    }
   } catch (error) {
     if (error instanceof Error) {
       return { success: false, error: error.message }
     }
     return { success: false, error: "Erro ao excluir o pedido!" }
+  }
+}
+
+export async function finishOrderAction(orderId: string) {
+  try {
+    if (!orderId) return { success: false, error: "Falha ao finalizar o pedido!" }
+
+    const token = await getToken();
+    if (!token) return { success: false, error: "Falha ao finalizar o pedido!" }
+
+    const data = { order_id: orderId }
+
+    await apiClient("/order/finish", {
+      method: "PUT",
+      body: JSON.stringify(data),
+      token: token
+    })
+
+    revalidatePath("/dashboard/orders")
+
+    return { 
+      success: true, error: "" 
+    }
+  } catch(error) {
+    if (error instanceof Error) {
+      return { success: false, error: error.message }
+    }
+    return { success: false, error: "Erro ao finalizar o pedido!" }
   }
 }

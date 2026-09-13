@@ -118,8 +118,8 @@ export function ProductForm({ categories }: ProductFormProps) {
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className="w-auto h-auto m-0 px-4 py-2.5" render={
                 <Button
-                    variant="outline"
-                    className="w-auto h-auto flex flex-row m-0 p-0 normal-case text-sm text-white tracking-tight font-semibold border-0 rounded-3xl transition duration-300 ease-linear opacity-100 hover:opacity-75 active:opacity-100 focus:opacity-100 bg-linear-to-r from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100"
+                    variant="gradient"
+                    className="cursor-pointer w-auto h-auto flex flex-row m-0 px-4 py-2 normal-case text-sm tracking-tight font-semibold border-none rounded-full"
                 >
                     <Plus className="size-5 stroke-3" /> Novo produto
                 </Button>
