@@ -34,7 +34,7 @@ export async function getUserLogged(): Promise<UserData | null> {
     try {
         const token = await getToken();
 
-        if (!token) { return null }
+        if(!token) { return null }
 
         const user = await apiClient<UserData>("/me", {
             token: token

@@ -21,7 +21,7 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
     const router = useRouter()
 
     const fetchOrder = async () => {
-        if (!orderId) {
+        if(!orderId) {
             setOrder(null)
             return
         }
@@ -53,19 +53,19 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
 
     // Calcula o total do pedido
     const calculateOrderTotal = () => {
-        if (!order?.items) return 0
+        if(!order?.items) return 0
         return order.items.reduce((total, item) => {
             return total + item.product.price * item.amount
         }, 0)
     };
 
     const handleFinishOrder = async () => {
-        if (!orderId) return
+        if(!orderId) return
 
         const result = await finishOrderAction(orderId)
 
         if(!result.success) {
-            console.log(result)
+            return result.error
         }
 
         if(result.success) {
@@ -189,7 +189,7 @@ export function OrderDetails({ orderId, onClose, token }: OrderDetailsProps) {
                         variant="gradient"
                         size="sm"
                         disabled={loading}
-                        className="cursor-pointer flex w-full h-auto m-0 px-0 py-3 text-md font-semibold text-white normal-case rounded-full tracking-normal hover:opacity-85"
+                        className="cursor-pointer flex w-full h-auto m-0 px-0 py-3 bg-green-700 hover:bg-green-700 text-md font-semibold text-white normal-case rounded-full tracking-normal hover:opacity-85"
                         onClick={handleFinishOrder}
                     >
                         Finalizar pedido

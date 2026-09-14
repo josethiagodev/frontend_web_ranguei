@@ -24,7 +24,7 @@ export function Sidebar({ userName }: SidebarProps) {
         <aside className="hidden lg:flex flex-col h-screen w-64 bg-black p-6">
             {/* HEADER */}
             <div className="flex flex-col">
-                <h2 className="text-xl font-bold mb-2.5 text-white">RANGUEI</h2>
+                <h2 className="text-xl font-bold mb-2.5 text-white font-sans normal-case">RANGUEI</h2>
                 <p className="text-sm text-gray-400">Bem-vindo, {userName}!</p>
             </div>
 
@@ -39,11 +39,11 @@ export function Sidebar({ userName }: SidebarProps) {
                             href={link.href} 
                             key={link.title} 
                             className={cn(
-                                "flex items-center gap-3 mb-3.5 px-4 py-2.5 rounded-md text-white text-sm font-medium", 
+                                "flex items-center gap-3 mb-3.5 px-4 py-2.5 rounded-md text-white text-sm font-medium normal-case", 
                                 isActive ? 
-                                "transition duration-300 ease-in-out bg-linear-to-r from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100" 
+                                "bg-linear-to-r from-brand-200 to-brand-300 hover:from-brand-300 hover:to-brand-200 focus:from-brand-300 focus:to-brand-200 focus-visible:from-brand-300 focus-visible:to-brand-200 active:from-brand-300 active:to-brand-200 active:scale-[0.99] hover:opacity-90 transition-all duration-300 ease-in-out shadow-sm" 
                                 : 
-                                "transition ease-in-out duration-300 text-white hover:text-white active:text-white focus:text-white  bg-linear-to-l hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100 opacity-60 hover:opacity-80"
+                                "bg-linear-to-r from-brand-200/0 to-brand-300/0 hover:from-brand-200 hover:to-brand-300 focus:from-brand-200 focus:to-brand-300 focus-visible:from-brand-200 focus-visible:to-brand-300 active:from-brand-200 active:to-brand-300 active:scale-[0.99] transition-all duration-300 ease-in-out shadow-sm opacity-60 hover:opacity-80"
                             )}
                         >
                             <Icon className="w-5 h-5" />

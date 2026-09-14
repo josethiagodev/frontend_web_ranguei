@@ -29,24 +29,28 @@ export function SidebarMobile() {
     const [menuOpen, setMenuOpen] = useState(false)
 
     return (
-        <div className="lg:hidden text-white">
-            <header className="sticky top-0 z-50 border-b border-app-border bg-app-card">
-                <div className="flex h-16 items-center justify-between px-6 py-8">
+        <div className="w-full h-auto lg:hidden">
+            <header className="sticky top-0 z-50 border-b border-white/40 bg-app-card">
+                <div className="flex h-auto items-center justify-between m-0 px-6 py-4.5">
 
-                    <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+                    <Sheet 
+                        open={menuOpen} 
+                        onOpenChange={setMenuOpen}
+                    >
                         <SheetTrigger render={
                             <Button 
-                                variant="ghost" size={"icon"} 
-                                className="w-11 h-10 rounded-sm transition duration-200 ease-in-out bg-linear-to-l from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100"
+                                variant="ghost" 
+                                size={"icon"} 
+                                className="cursor-pointer w-11 h-10 bg-linear-to-r from-brand-200 to-brand-300 hover:from-brand-200 hover:to-brand-300 focus:from-brand-200 focus:to-brand-300 focus-visible:from-brand-200 focus-visible:to-brand-300 active:from-brand-200 active:to-brand-300 active:scale-[0.99] transition-all duration-300 ease-in-out shadow-sm opacity-100 hover:opacity-70 rounded-sm"
                             >
-                                <Menu className="size-6 text-white m-auto" />
+                                <Menu className="size-6.5 text-white m-auto" />
                             </Button>
                         }> 
                         </SheetTrigger>
 
-                        <SheetContent side="left" className="w-10 h-full p-0 bg-app-sidebar border-app-border rounded-tr-lg rounded-br-lg">
-                            <SheetHeader className="p-0 m-8">
-                                <SheetTitle className="text-white font-extrabold text-2xl">
+                        <SheetContent side="left" className="h-full p-0 bg-black border-white/10 rounded-tr-lg rounded-br-lg">
+                            <SheetHeader className="w-full h-auto p-0 m-6">
+                                <SheetTitle className="text-white font-extrabold text-2xl font-sans normal-case">
                                     RANGUEI
                                 </SheetTitle>
                             </SheetHeader>
@@ -64,9 +68,9 @@ export function SidebarMobile() {
                                                 className={cn(
                                                     "flex items-center gap-3 mb-3.5 px-4 py-2.5 rounded-md text-white text-sm font-medium", 
                                                     isActive ? 
-                                                    "transition duration-300 ease-in-out bg-linear-to-r from-brand-100 to-brand-200 hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100" 
+                                                    "bg-linear-to-r from-brand-200 to-brand-300 hover:from-brand-300 hover:to-brand-200 focus:from-brand-300 focus:to-brand-200 focus-visible:from-brand-300 focus-visible:to-brand-200 active:from-brand-300 active:to-brand-200 active:scale-[0.99] hover:opacity-90 transition-all duration-300 ease-in-out shadow-sm" 
                                                     : 
-                                                    "transition ease-in-out duration-300 text-white hover:text-white active:text-white focus:text-white  bg-linear-to-l hover:from-brand-200 hover:to-brand-100 focus:from-brand-200 focus:to-brand-100 active:from-brand-200 active:to-brand-100 opacity-60 hover:opacity-80"
+                                                    "bg-linear-to-r from-brand-200/0 to-brand-300/0 hover:from-brand-200 hover:to-brand-300 focus:from-brand-200 focus:to-brand-300 focus-visible:from-brand-200 focus-visible:to-brand-300 active:from-brand-200 active:to-brand-300 active:scale-[0.99] transition-all duration-300 ease-in-out shadow-sm opacity-60 hover:opacity-80"
                                                 )}
                                             >
                                                 <Icon className="w-5 h-5" />
@@ -77,13 +81,13 @@ export function SidebarMobile() {
                                 </nav>
                             </SheetDescription>
 
-                            <SheetFooter className="absolute bottom-0 w-full border-t border-app-border p-6">
+                            <SheetFooter className="absolute bottom-0 w-full border-t border-white/30 px-6 py-4">
                                 <div className="flex flex-col w-full h-auto">
                                     <form action="logoutAction" method="POST" className="w-full h-auto">
                                         <Button 
                                             type="submit" 
                                             variant="ghost" 
-                                            className="w-full h-auto justify-start text-left gap-3 mb-3.5 px-4 py-2.5 rounded-md transition-colors duration-300 text-sm font-medium text-white hover:text-white active:text-white focus:text-white hover:bg-brand-primary active:bg-brand-primary focus:bg-brand-primary"
+                                            className="cursor-pointer w-full h-auto justify-start text-left gap-4 mb-3.5 px-4 py-2 rounded-md transition-colors duration-300 text-sm font-medium text-white hover:text-white active:text-white focus:text-white hover:bg-white/20 active:bg-white/20 focus:bg-white/20"
                                         >
                                             <LogOut className="w-6 h-6" /> Sair
                                         </Button>

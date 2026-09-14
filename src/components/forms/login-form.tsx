@@ -102,10 +102,10 @@ export function LoginForm() {
               )}
 
               <div className="flex gap-4 text-center justify-center items-center mt-4">
-                <p className="text-sm text-black font-medium">Não possi conta?</p>
+                <p className="text-sm text-black font-medium">Não possui conta?</p>
                 <Link
                   href="/register"
-                  className="group inline-flex p-[1.5px] rounded-full bg-gradient-to-r from-brand-300 to-brand-200 hover:from-brand-200 hover:to-brand-300 animate-pulse hover:animate-none hover:scale-110 active:scale-100 transition-all duration-300 shadow-sm"
+                  className="group inline-flex p-[1.5px] rounded-full bg-linear-to-r from-brand-300 to-brand-200 hover:from-brand-200 hover:to-brand-300 animate-pulse hover:animate-none hover:scale-110 active:scale-100 transition-all duration-300 shadow-sm"
                 >
                   <span className="w-auto h-auto px-4 py-2 rounded-full bg-white text-xs font-semibold text-gray-800 group-hover:bg-transparent group-hover:text-white transition-all duration-300">
                     Criar conta

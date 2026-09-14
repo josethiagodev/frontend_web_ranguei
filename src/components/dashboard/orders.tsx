@@ -94,7 +94,7 @@ export function Orders({ token }: OrdersProps) {
                     {orders.map((order) => (
                         <div
                             key={order.id}
-                            className="w-full h-auto grid grid-cols-4 gap-0 items-center text-left rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 m-0 px-6 py-4"
+                            className="w-full h-auto grid grid-cols-4 gap-0 items-center text-left rounded-lg border border-white/20 hover:border-white/30 bg-white/5 hover:bg-white/10 m-0 px-6 py-4"
                         >
                             <div className="col-span-1 text-white text-lg lg:text-xl normal-case font-bold font-sans">
                                 Mesa {order.table}
